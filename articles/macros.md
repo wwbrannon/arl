@@ -429,6 +429,7 @@ Use `engine$macroexpand()`, which takes the same `depth` argument, to
 expand from R:
 
 ``` r
+
 engine <- Engine$new()
 engine$eval(engine$read("(defmacro when (test . body) `(if ,test (begin ,@body) #nil))")[[1]])
 engine$macroexpand(engine$read("(when #t 1)")[[1]])

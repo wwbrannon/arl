@@ -11,7 +11,7 @@ Source:
 [`inst/CITATION`](https://github.com/wwbrannon/arl/blob/main/inst/CITATION)
 
 Brannon W (2026). *Arl: Embedded Lisp Dialect for R*.
-[doi:10.5281/zenodo.18740487](https://doi.org/10.5281/zenodo.18740487),
+[doi:10.5281/zenodo.18740487](https://doi.org/10.5281/zenodo.18740487).
 R package, <https://github.com/wwbrannon/arl>.
 
     @Manual{,

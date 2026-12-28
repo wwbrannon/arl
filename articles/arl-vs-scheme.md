@@ -337,13 +337,13 @@ dropping down to a lower-level system.
 
 ### Summary of differences
 
-|                                | Scheme `syntax-rules`                        | Arl `defmacro`                   |
-|--------------------------------|----------------------------------------------|----------------------------------|
-| **Style**                      | Pattern-template rewriting                   | Procedural (arbitrary code)      |
-| **Hygiene**                    | By construction                              | Automatic, opt-out via `capture` |
-| **Expansion-time computation** | Not supported                                | Full language available          |
-| **Anaphoric macros**           | Requires `syntax-case` or lower-level system | `capture` built in               |
-| **Quasiquote**                 | Not used in macros (template syntax instead) | Primary code-building tool       |
+|  | Scheme `syntax-rules` | Arl `defmacro` |
+|----|----|----|
+| **Style** | Pattern-template rewriting | Procedural (arbitrary code) |
+| **Hygiene** | By construction | Automatic, opt-out via `capture` |
+| **Expansion-time computation** | Not supported | Full language available |
+| **Anaphoric macros** | Requires `syntax-case` or lower-level system | `capture` built in |
+| **Quasiquote** | Not used in macros (template syntax instead) | Primary code-building tool |
 
 For more on writing macros in Arl, see the [Macros and
 Quasiquote](https://willbrannon.com/arl/articles/macros.md) vignette.

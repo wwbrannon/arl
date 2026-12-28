@@ -8,6 +8,7 @@ running the REPL, and writing your first expressions.
 ## Installation
 
 ``` r
+
 # install.packages("arl")
 devtools::install_github("wwbrannon/arl")
 ```
@@ -22,6 +23,7 @@ from the repo directory will also work.
 ## Start the REPL
 
 ``` r
+
 engine <- arl::Engine$new()
 engine$repl()
 ```
@@ -56,6 +58,7 @@ Run
 to see how to put the CLI wrapper on your PATH:
 
 ``` r
+
 arl::install_cli()
 #> Arl CLI wrapper script: /path/to/arl/bin/posix/arl
 #>
@@ -86,6 +89,7 @@ The simplest way to evaluate Arl inside an R script is `eval_text` (or
 its alias `eval_string`), which reads and evaluates in one step:
 
 ``` r
+
 engine <- arl::Engine$new()
 engine$eval_text("(define x 10) (+ x 5)")
 engine$eval_string("(define y 20) (+ y 5)")
@@ -94,6 +98,7 @@ engine$eval_string("(define y 20) (+ y 5)")
 For finer control, you can parse and evaluate separately:
 
 ``` r
+
 exprs <- engine$read("(define x 10) (+ x 5)")
 engine$eval(exprs[[1]], exprs[[2]])
 ```
@@ -107,6 +112,7 @@ Use `$define()` to inject R objects into the engine so Arl code can use
 them:
 
 ``` r
+
 engine <- arl::Engine$new()
 engine$define("my_data", mtcars)
 engine$eval_text("(head my_data 3)")
@@ -116,6 +122,7 @@ Calls to `$define()` return the engine invisibly, so they can be
 chained:
 
 ``` r
+
 engine$define("x", 10)$define("y", 20)$eval_text("(+ x y)")
 ```
 
@@ -141,6 +148,7 @@ Use `run` to execute a file in an isolated child environment
 From R, you can mirror the two forms with `load_file_in_env`:
 
 ``` r
+
 engine <- Engine$new()
 
 # Like (load ...): definitions visible in the engine

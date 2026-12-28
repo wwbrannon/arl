@@ -59,12 +59,12 @@ literal boolean syntax instead:
 
 These three forms load code differently:
 
-| Form                    | Scope          | Definitions visible? | Use case                                      |
-|-------------------------|----------------|----------------------|-----------------------------------------------|
-| `(load "file.arl")`     | Current env    | Yes                  | Source a script into REPL                     |
-| `(load "file.arl" env)` | `env`          | Yes                  | Source into a chosen environment              |
-| `(import module)`       | Current scope  | Exports only         | Use a module’s public API                     |
-| `(run "file.arl")`      | Isolated child | No                   | Execute a script without binding side effects |
+| Form | Scope | Definitions visible? | Use case |
+|----|----|----|----|
+| `(load "file.arl")` | Current env | Yes | Source a script into REPL |
+| `(load "file.arl" env)` | `env` | Yes | Source into a chosen environment |
+| `(import module)` | Current scope | Exports only | Use a module’s public API |
+| `(run "file.arl")` | Isolated child | No | Execute a script without binding side effects |
 
 From R:
 

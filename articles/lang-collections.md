@@ -405,12 +405,12 @@ list to convert
 **Examples:**
 
     arl> (set 1 2 3)                ; => set of {1, 2, 3}
-    #> 3 1 2
+    #> 2 3 1
     arl> (set 1 1 2)                ; => set of {1, 2} (duplicates removed)
-    #> 1 2
+    #> 2 1
     arl> (set)                      ; => empty set
     arl> (set '(a b c))             ; => set from list
-    #> c b a
+    #> c a b
 
 ------------------------------------------------------------------------
 
@@ -444,9 +444,9 @@ Add item to set and return set.
 **Examples:**
 
     arl> (define s (set 1 2))
-    #> 1 2
+    #> 2 1
     arl> (set-add s 3)              ; => s (mutated, now {1, 2, 3})
-    #> 3 1 2
+    #> 2 3 1
     arl> (set-contains? s 3)        ; => #t
     #> TRUE
 
@@ -466,7 +466,7 @@ remove
 **Examples:**
 
     arl> (define s (set 1 2 3))
-    #> 3 1 2
+    #> 2 3 1
     arl> (set-remove s 2)           ; => s (mutated, now {1, 3})
     #> 3 1
     arl> (set-contains? s 2)        ; => #f
@@ -488,7 +488,7 @@ look for
 **Examples:**
 
     arl> (define s (set 1 2 3))
-    #> 3 1 2
+    #> 2 3 1
     arl> (set-contains? s 2)        ; => #t
     #> TRUE
     arl> (set-contains? s 99)       ; => #f
@@ -507,11 +507,11 @@ Return union of two sets.
 **Examples:**
 
     arl> (define a (set 1 2 3))
-    #> 3 1 2
+    #> 2 3 1
     arl> (define b (set 3 4 5))
-    #> 3 5 4
+    #> 4 5 3
     arl> (define u (set-union a b))
-    #> 1 3 2 5 4
+    #> 4 5 2 1 3
     arl> (set-contains? u 1)        ; => #t
     #> TRUE
     arl> (set-contains? u 5)        ; => #t
@@ -533,11 +533,11 @@ Return intersection of two sets.
 **Examples:**
 
     arl> (define a (set 1 2 3))
-    #> 3 1 2
+    #> 2 3 1
     arl> (define b (set 2 3 4))
-    #> 3 2 4
+    #> 4 2 3
     arl> (define i (set-intersection a b))
-    #> 3 2
+    #> 2 3
     arl> (set-contains? i 2)        ; => #t
     #> TRUE
     arl> (set-contains? i 1)        ; => #f
@@ -559,9 +559,9 @@ items are excluded
 **Examples:**
 
     arl> (define a (set 1 2 3))
-    #> 3 1 2
+    #> 2 3 1
     arl> (define b (set 2 3 4))
-    #> 3 2 4
+    #> 4 2 3
     arl> (define d (set-difference a b))
     #> 1
     arl> (set-contains? d 1)        ; => #t
@@ -601,7 +601,7 @@ Extract set elements as a list.
 **Examples:**
 
     arl> (set->list (set 1 2 3))  ; => (1 2 3) (order may vary)
-    #> (3 1 2)
+    #> (2 3 1)
 
 **See also:** [list-\>set](#list-to-set)
 
@@ -618,7 +618,7 @@ Create a set from a list.
 **Examples:**
 
     arl> (list->set '(1 2 3 2 1))  ; => set of {1, 2, 3}
-    #> 3 1 2
+    #> 2 3 1
 
 **See also:** [set-\>list](#set-to-list), [set](#set)
 
@@ -655,7 +655,7 @@ Apply function to each element, return new set of results.
 **Examples:**
 
     arl> (set-map inc (set 1 2 3))  ; => set of {2, 3, 4}
-    #> 3 2 4
+    #> 4 2 3
 
 **See also:** [set-filter](#set-filter)
 
@@ -673,7 +673,7 @@ Keep only elements matching predicate, return new set.
 **Examples:**
 
     arl> (set-filter even? (set 1 2 3 4))  ; => set of {2, 4}
-    #> 2 4
+    #> 4 2
 
 **See also:** [set-map](#set-map)
 

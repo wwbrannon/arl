@@ -30,14 +30,14 @@ The same syntax works for macros:
 
 ### Supported tags
 
-| Tag            | Purpose                                                      |
-|----------------|--------------------------------------------------------------|
-| `@description` | One-line or multi-line description.                          |
-| `@examples`    | One or more example expressions (one per continuation line). |
-| `@seealso`     | Comma-separated list of related function names.              |
-| `@note`        | Additional notes (caveats, performance, history).            |
-| `@signature`   | Override the auto-detected call signature.                   |
-| `@section`     | Section heading for grouping functions in generated docs.    |
+| Tag | Purpose |
+|----|----|
+| `@description` | One-line or multi-line description. |
+| `@examples` | One or more example expressions (one per continuation line). |
+| `@seealso` | Comma-separated list of related function names. |
+| `@note` | Additional notes (caveats, performance, history). |
+| `@signature` | Override the auto-detected call signature. |
+| `@section` | Section heading for grouping functions in generated docs. |
 
 Multi-line content is written with continuation `;;'` lines:
 
@@ -96,13 +96,13 @@ not erase a previously set `:description`.
 
 ## Which mechanism to use
 
-| Situation                                            | Use                      |
-|------------------------------------------------------|--------------------------|
-| Defining a function or macro in a `.arl` source file | `;;'` annotations        |
-| Attaching docs interactively in the REPL             | `doc!` or `;;'`          |
-| Building docs dynamically from data                  | `doc!` with keyword args |
-| Reading docs programmatically                        | `doc`                    |
-| Looking up docs as a user                            | `help`                   |
+| Situation | Use |
+|----|----|
+| Defining a function or macro in a `.arl` source file | `;;'` annotations |
+| Attaching docs interactively in the REPL | `doc!` or `;;'` |
+| Building docs dynamically from data | `doc!` with keyword args |
+| Reading docs programmatically | `doc` |
+| Looking up docs as a user | `help` |
 
 Both `;;'` and `doc!` produce the same `arl_doc` attribute, so `help`
 and `doc` work identically regardless of how the documentation was

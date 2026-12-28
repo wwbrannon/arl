@@ -33,6 +33,7 @@ that self-recurse are automatically optimized too.
 The compiled R code looks roughly like:
 
 ``` r
+
 function(n, acc) {
   while (TRUE) {
     if (n < 2) {
@@ -115,12 +116,14 @@ There are three ways to disable it, in order of precedence:
 **Engine initialization parameter** (highest priority):
 
 ``` r
+
 engine <- arl::Engine$new(disable_tco = TRUE)
 ```
 
 **R option**:
 
 ``` r
+
 options(arl.disable_tco = TRUE)
 ```
 
@@ -159,10 +162,10 @@ self-TCO.
 
 ## Summary
 
-| Feature      | Self-TCO                                                   | loop/recur                           |
-|--------------|------------------------------------------------------------|--------------------------------------|
-| Activation   | Automatic                                                  | Explicit `(import looping)` required |
-| Pattern      | `(define name (lambda ...))` or `(set! name (lambda ...))` | `(loop ((var init) ...) body)`       |
-| Scope        | Self-recursion only                                        | Any loop pattern                     |
-| Stack growth | None                                                       | None                                 |
-| Stack traces | Outermost frame only                                       | Outermost frame only                 |
+| Feature | Self-TCO | loop/recur |
+|----|----|----|
+| Activation | Automatic | Explicit `(import looping)` required |
+| Pattern | `(define name (lambda ...))` or `(set! name (lambda ...))` | `(loop ((var init) ...) body)` |
+| Scope | Self-recursion only | Any loop pattern |
+| Stack growth | None | None |
+| Stack traces | Outermost frame only | Outermost frame only |

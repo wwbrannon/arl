@@ -51,6 +51,7 @@ For example:
 compiles to something like:
 
 ``` r
+
 assign("x", 1 + 2, envir = .__env)
 ```
 
@@ -66,6 +67,7 @@ unevaluated `1 + 2` in the generated R code.)
 Use `engine$inspect_compilation(text)` to see each stage:
 
 ``` r
+
 engine <- Engine$new()
 info <- engine$inspect_compilation("(when #t (+ 1 2))")
 
@@ -138,6 +140,7 @@ For example:
 compiles to something like:
 
 ``` r
+
 function(n, acc) {
   while (TRUE) {
     if (.__true_p(n < 2)) {

@@ -73,18 +73,18 @@ expander, the evaluator, promise handling, and documentation helpers.
 They are always available, even when the stdlib modules are not loaded
 (`Engine$new(load_prelude = FALSE)`).
 
-| Category                   | Functions                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-|----------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Arithmetic                 | [`+`](https://willbrannon.com/arl/articles/lang-core.html#plus), [`*`](https://willbrannon.com/arl/articles/lang-core.html#star), [`-`](https://willbrannon.com/arl/articles/lang-core.html#minus), [`/`](https://willbrannon.com/arl/articles/lang-core.html#div)                                                                                                                                                                                                                                                                              |
-| Comparison                 | [`<`](https://willbrannon.com/arl/articles/lang-core.html#lt), [`<=`](https://willbrannon.com/arl/articles/lang-core.html#lte), [`>`](https://willbrannon.com/arl/articles/lang-core.html#gt), [`>=`](https://willbrannon.com/arl/articles/lang-core.html#gte), [`=`](https://willbrannon.com/arl/articles/lang-core.html#num-eq), [`==`](https://willbrannon.com/arl/articles/lang-core.html#num-eq-eq), [`!=`](https://willbrannon.com/arl/articles/lang-core.html#bang-eq), [`not`](https://willbrannon.com/arl/articles/lang-core.html#not) |
-| List and Pair Predicates   | [`pair?`](https://willbrannon.com/arl/articles/lang-types.html#pair-p)                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| List Operations            | [`car`](https://willbrannon.com/arl/articles/lang-list-seq.html#car), [`cdr`](https://willbrannon.com/arl/articles/lang-list-seq.html#cdr), [`cons`](https://willbrannon.com/arl/articles/lang-list-seq.html#cons)                                                                                                                                                                                                                                                                                                                              |
-| Evaluation                 | [`eval`](https://willbrannon.com/arl/articles/lang-core.html#eval), [`read`](https://willbrannon.com/arl/articles/lang-core.html#read), [`write`](https://willbrannon.com/arl/articles/lang-core.html#write), [`load`](https://willbrannon.com/arl/articles/lang-core.html#load), [`r-eval`](https://willbrannon.com/arl/articles/lang-core.html#r-eval)                                                                                                                                                                                        |
-| Documentation              | [`help`](https://willbrannon.com/arl/articles/lang-core.html#help), [`doc!`](https://willbrannon.com/arl/articles/lang-core.html#doc-bang), [`doc`](https://willbrannon.com/arl/articles/lang-core.html#doc)                                                                                                                                                                                                                                                                                                                                    |
-| Macro Utilities            | [`capture`](https://willbrannon.com/arl/articles/lang-core.html#capture), [`gensym`](https://willbrannon.com/arl/articles/lang-core.html#gensym), [`macro?`](https://willbrannon.com/arl/articles/lang-core.html#macro-p), [`macroexpand`](https://willbrannon.com/arl/articles/lang-core.html#macroexpand)                                                                                                                                                                                                                                     |
-| Promises (Lazy Evaluation) | [`promise?`](https://willbrannon.com/arl/articles/lang-core.html#promise-p), [`force`](https://willbrannon.com/arl/articles/lang-core.html#force), [`promise-expr`](https://willbrannon.com/arl/articles/lang-core.html#promise-expr)                                                                                                                                                                                                                                                                                                           |
-| Environment Introspection  | [`toplevel-env`](https://willbrannon.com/arl/articles/lang-core.html#toplevel-env), [`builtins-env`](https://willbrannon.com/arl/articles/lang-core.html#builtins-env), [`current-env`](https://willbrannon.com/arl/articles/lang-core.html#current-env)                                                                                                                                                                                                                                                                                        |
-| Module Introspection       | [`module-ref`](https://willbrannon.com/arl/articles/lang-core.html#module-ref), [`module?`](https://willbrannon.com/arl/articles/lang-core.html#module-p), [`namespace?`](https://willbrannon.com/arl/articles/lang-core.html#namespace-p), [`module-exports`](https://willbrannon.com/arl/articles/lang-core.html#module-exports), [`module-name`](https://willbrannon.com/arl/articles/lang-core.html#module-name)                                                                                                                            |
+| Category | Functions |
+|----|----|
+| Arithmetic | [`+`](https://willbrannon.com/arl/articles/lang-core.html#plus), [`*`](https://willbrannon.com/arl/articles/lang-core.html#star), [`-`](https://willbrannon.com/arl/articles/lang-core.html#minus), [`/`](https://willbrannon.com/arl/articles/lang-core.html#div) |
+| Comparison | [`<`](https://willbrannon.com/arl/articles/lang-core.html#lt), [`<=`](https://willbrannon.com/arl/articles/lang-core.html#lte), [`>`](https://willbrannon.com/arl/articles/lang-core.html#gt), [`>=`](https://willbrannon.com/arl/articles/lang-core.html#gte), [`=`](https://willbrannon.com/arl/articles/lang-core.html#num-eq), [`==`](https://willbrannon.com/arl/articles/lang-core.html#num-eq-eq), [`!=`](https://willbrannon.com/arl/articles/lang-core.html#bang-eq), [`not`](https://willbrannon.com/arl/articles/lang-core.html#not) |
+| List and Pair Predicates | [`pair?`](https://willbrannon.com/arl/articles/lang-types.html#pair-p) |
+| List Operations | [`car`](https://willbrannon.com/arl/articles/lang-list-seq.html#car), [`cdr`](https://willbrannon.com/arl/articles/lang-list-seq.html#cdr), [`cons`](https://willbrannon.com/arl/articles/lang-list-seq.html#cons) |
+| Evaluation | [`eval`](https://willbrannon.com/arl/articles/lang-core.html#eval), [`read`](https://willbrannon.com/arl/articles/lang-core.html#read), [`write`](https://willbrannon.com/arl/articles/lang-core.html#write), [`load`](https://willbrannon.com/arl/articles/lang-core.html#load), [`r-eval`](https://willbrannon.com/arl/articles/lang-core.html#r-eval) |
+| Documentation | [`help`](https://willbrannon.com/arl/articles/lang-core.html#help), [`doc!`](https://willbrannon.com/arl/articles/lang-core.html#doc-bang), [`doc`](https://willbrannon.com/arl/articles/lang-core.html#doc) |
+| Macro Utilities | [`capture`](https://willbrannon.com/arl/articles/lang-core.html#capture), [`gensym`](https://willbrannon.com/arl/articles/lang-core.html#gensym), [`macro?`](https://willbrannon.com/arl/articles/lang-core.html#macro-p), [`macroexpand`](https://willbrannon.com/arl/articles/lang-core.html#macroexpand) |
+| Promises (Lazy Evaluation) | [`promise?`](https://willbrannon.com/arl/articles/lang-core.html#promise-p), [`force`](https://willbrannon.com/arl/articles/lang-core.html#force), [`promise-expr`](https://willbrannon.com/arl/articles/lang-core.html#promise-expr) |
+| Environment Introspection | [`toplevel-env`](https://willbrannon.com/arl/articles/lang-core.html#toplevel-env), [`builtins-env`](https://willbrannon.com/arl/articles/lang-core.html#builtins-env), [`current-env`](https://willbrannon.com/arl/articles/lang-core.html#current-env) |
+| Module Introspection | [`module-ref`](https://willbrannon.com/arl/articles/lang-core.html#module-ref), [`module?`](https://willbrannon.com/arl/articles/lang-core.html#module-p), [`namespace?`](https://willbrannon.com/arl/articles/lang-core.html#namespace-p), [`module-exports`](https://willbrannon.com/arl/articles/lang-core.html#module-exports), [`module-name`](https://willbrannon.com/arl/articles/lang-core.html#module-name) |
 
 These builtins are documented alongside the stdlib functions they relate
 to in the individual reference pages below.
@@ -114,18 +114,18 @@ Here are some examples of base R functions that are used routinely in
 Arl code and are **not** redefined — R’s own implementations run
 directly:
 
-| Category        | Examples                                                                                                            |
-|-----------------|---------------------------------------------------------------------------------------------------------------------|
-| Math            | `max`, `min`, `sum`, `prod`                                                                                         |
-| Vectors         | `c`, `length`, `seq`, `seq_len`, `seq_along`, `rep`, `rev`, `unique`, `which`                                       |
-| Predicates      | `is.null`, `is.na`, `is.numeric`, `is.character`, `is.logical`, `is.function`, `is.list`, `is.environment`          |
-| Coercion        | `as.numeric`, `as.character`, `as.logical`, `as.integer`, `as.double`, `as.list`                                    |
-| Strings         | `paste`, `paste0`, `sprintf`, `nchar`, `substr`, `sub`, `gsub`, `grepl`, `toupper`, `tolower`, `trimws`, `strsplit` |
-| Data structures | `list`, `vector`, `matrix`, `data.frame`, `names`, `attr`, `attributes`                                             |
-| Accessors       | `$`, `[`, `[[`, `@`                                                                                                 |
-| Apply family    | `lapply`, `sapply`, `vapply`, `mapply`, `tapply`, `do.call`                                                         |
-| I/O             | `cat`, `message`, `warning`, `stop`, `readLines`, `writeLines`, `readRDS`, `saveRDS`                                |
-| Environment     | `environment`, `new.env`, `parent.env`, `exists`, `assign`, `ls`, `rm`                                              |
+| Category | Examples |
+|----|----|
+| Math | `max`, `min`, `sum`, `prod` |
+| Vectors | `c`, `length`, `seq`, `seq_len`, `seq_along`, `rep`, `rev`, `unique`, `which` |
+| Predicates | `is.null`, `is.na`, `is.numeric`, `is.character`, `is.logical`, `is.function`, `is.list`, `is.environment` |
+| Coercion | `as.numeric`, `as.character`, `as.logical`, `as.integer`, `as.double`, `as.list` |
+| Strings | `paste`, `paste0`, `sprintf`, `nchar`, `substr`, `sub`, `gsub`, `grepl`, `toupper`, `tolower`, `trimws`, `strsplit` |
+| Data structures | `list`, `vector`, `matrix`, `data.frame`, `names`, `attr`, `attributes` |
+| Accessors | `$`, `[`, `[[`, `@` |
+| Apply family | `lapply`, `sapply`, `vapply`, `mapply`, `tapply`, `do.call` |
+| I/O | `cat`, `message`, `warning`, `stop`, `readLines`, `writeLines`, `readRDS`, `saveRDS` |
+| Environment | `environment`, `new.env`, `parent.env`, `exists`, `assign`, `ls`, `rm` |
 
 This is far from exhaustive — any function in R’s base package works in
 Arl the same way.
@@ -251,6 +251,7 @@ working with a bare engine (`Engine$new(load_prelude = FALSE)`):
 From R, you can create an engine with the stdlib already loaded:
 
 ``` r
+
 engine <- Engine$new()                   # prelude loaded
 bare <- Engine$new(load_prelude=FALSE)    # builtins only
 ```

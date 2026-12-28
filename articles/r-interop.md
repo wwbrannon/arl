@@ -253,6 +253,7 @@ and `NaN` comparisons propagate `NA`:
 Use `$define()` to inject R objects into the engine:
 
 ``` r
+
 engine <- Engine$new()
 engine$define("my_data", mtcars)
 engine$eval_text("(nrow my_data)")  # => 32
@@ -262,6 +263,7 @@ To read results back into R, use `$eval_text()` (returns the last value)
 or access the engine’s environment with `$get_env()`:
 
 ``` r
+
 result <- engine$eval_text("(median ($ my_data \"mpg\"))")
 
 env <- engine$get_env()
@@ -276,6 +278,7 @@ shows a small analysis pipeline from Arl that uses `data.frame`, `mean`,
 and `lm`. You can run it with:
 
 ``` r
+
 engine <- Engine$new()
 engine$load_file_in_env(system.file("examples", "data-analysis.arl", package = "arl"))
 ```
