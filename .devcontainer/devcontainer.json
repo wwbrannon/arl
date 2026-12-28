@@ -1,29 +1,50 @@
+// arl in the agent-sandbox R image, plus the packages its checks need
+// (Dockerfile). Based on the agent-sandbox template (2.1.0).
+//
+// The host needs Docker, gVisor (see "runArgs") and ~/.agent-creds/arl/env (it
+// can be empty); initialize.sh checks for the last.
 {
-  "name": "Claude Code Sandbox",
-  "build": {
-    "dockerfile": "Dockerfile",
-    "context": "..",
-    "args": {
-        "BASE_IMAGE": "ghcr.io/wwbrannon/claude-sandbox-r:latest"
-    }
-  },
-  "containerEnv": {
-    "GIT_AUTHOR_NAME": "${localEnv:GIT_AUTHOR_NAME}",
-    "GIT_AUTHOR_EMAIL": "${localEnv:GIT_AUTHOR_EMAIL}",
-    "GIT_COMMITTER_NAME": "${localEnv:GIT_COMMITTER_NAME}",
-    "GIT_COMMITTER_EMAIL": "${localEnv:GIT_COMMITTER_EMAIL}"
-  },
-  "remoteUser": "agent",
-  "updateRemoteUserUID": true,
+  "name": "arl",
+  "build": { "dockerfile": "Dockerfile" },
+
+  // The project, shared read-write with the agent. Clone mode, where the agent
+  // works in a clone of its own and you fetch its commits: swap in the
+  // commented pair.
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind",
+  "workspaceFolder": "/workspace",
+  // "workspaceMount": "source=${localWorkspaceFolder},target=/host,type=bind,readonly",
+  // "workspaceFolder": "/home/agent/workspace",
+
+  // --runtime=runsc is gVisor: the agent's system calls go to a kernel of its
+  // own rather than the host's. The host needs it installed and registered with
+  // Docker (https://gvisor.dev/docs/user_guide/install/); without it, drop the
+  // flag for Docker's default runtime.
+  // The credentials directory's env file is the container's environment. Docker
+  // reads it at creation: after changing it, up --remove-existing-container.
+  "runArgs": ["--runtime=runsc", "--env-file", "${localEnv:HOME}/.agent-creds/arl/env"],
+
   "mounts": [
-    "source=${localEnv:HOME}/.claude,target=/home/agent/.claude,type=bind,consistency=cached",
-    "source=${localEnv:HOME}/.ssh/git-signing/key,target=/home/agent/.ssh/git-signing/key,type=bind,readonly"
+    // This project's own credentials: a directory of its own, so the agent here
+    // sees only what this project needs. Its path is in three places, kept in
+    // step: here, --env-file above, and initializeCommand. Never mount
+    // ~/.agent-creds itself, which would hand over every project's set.
+    "source=${localEnv:HOME}/.agent-creds/arl,target=/home/agent/.agent-creds,type=bind,readonly",
+    // Read-only, since the host runs what's in it.
+    "source=${localWorkspaceFolder}/.devcontainer,target=/workspace/.devcontainer,type=bind,readonly",
+    // Claude Code's and Codex's state, and clone mode's clone (unused in shared
+    // mode).
+    "source=${devcontainerId}-claude,target=/home/agent/.claude,type=volume",
+    "source=${devcontainerId}-codex,target=/home/agent/.codex,type=volume",
+    "source=${devcontainerId}-workspace,target=/home/agent/workspace,type=volume"
   ],
-  "postCreateCommand": "sudo find /home/agent -not -path /home/agent/.ssh/git-signing/key -exec chown -h agent:agent {} +",
-  "postStartCommand": "bash .devcontainer/bin/post-start.sh",
+
+  "initializeCommand": ["sh", "${localWorkspaceFolder}/.devcontainer/initialize.sh", "${localEnv:HOME}/.agent-creds/arl"],
+  // By absolute path: in clone mode the workspace folder is the clone, empty
+  // until this runs. Project setup belongs in postCreateCommand; a second
+  // onCreateCommand would replace this one.
+  "onCreateCommand": ["sh", "/workspace/.devcontainer/clone-mode.sh"],
+
   "customizations": {
-    "vscode": {
-      "extensions": ["anthropic.claude-code"]
-    }
+    "vscode": { "extensions": ["anthropic.claude-code"] }
   }
 }
