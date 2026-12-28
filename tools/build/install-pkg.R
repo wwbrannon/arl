@@ -26,7 +26,7 @@ prebuild_vignettes(pkg_dir)
 
 ## 3. Install from the temp copy (inst/doc/ is now populated)
 message("Installing ...")
-devtools::install(pkg_dir, upgrade = "never")
+devtools::install(pkg_dir, upgrade = FALSE)
 
 ## Cleanup
 unlink(tmp, recursive = TRUE)
